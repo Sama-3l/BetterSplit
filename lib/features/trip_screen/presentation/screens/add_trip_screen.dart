@@ -103,9 +103,14 @@ class _AddTripBottomSheetState extends State<AddTripBottomSheet> {
                           InkWell(
                             onTap: () => cubit.addFriends(
                               context,
-                              initialUsers: widget.trip!.users
-                                  .map((e) => UserModel.fromEntity(e).toJson())
-                                  .toList(),
+                              initialUsers: !widget.editTrip
+                                  ? null
+                                  : widget.trip?.users
+                                        .map(
+                                          (e) =>
+                                              UserModel.fromEntity(e).toJson(),
+                                        )
+                                        .toList(),
                             ),
                             child: Icon(
                               CupertinoIcons.person_crop_circle_badge_plus,

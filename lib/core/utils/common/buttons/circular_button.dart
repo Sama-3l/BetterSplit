@@ -16,20 +16,23 @@ class CircularButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: Border.all(color: color, width: 1),
-        ),
-        child: Center(
-          child: Icon(
-            icon,
-            color: color,
-            size: 12 * (size / 40), // scale like SwiftUI example
+    return ClipRRect(
+      borderRadius: BorderRadiusGeometry.circular(size),
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          width: size,
+          height: size,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(color: color, width: 1),
+          ),
+          child: Center(
+            child: Icon(
+              icon,
+              color: color,
+              size: 12 * (size / 40), // scale like SwiftUI example
+            ),
           ),
         ),
       ),

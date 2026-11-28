@@ -1,3 +1,4 @@
+import 'package:bettersplitapp/features/trip_screen/domain/entities/add_contact_entity.dart';
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_contacts/contact.dart';
@@ -6,67 +7,152 @@ part 'add_contact_state.dart';
 
 class AddContactsCubit extends Cubit<AddContactsState> {
   final List<Contact> contacts;
-  AddContactsCubit({required this.contacts})
+  final List<Map<String, dynamic>>? initialUsers;
+
+  AddContactsCubit({required this.contacts, this.initialUsers})
     : super(
-        AddContactsUpdate(
-          contacts: contacts.map((e) => (e, 0, false)).toList(),
+        _initialState(
+          contacts,
+          initialUsers?.map<String>((e) => e['number']).toList() ?? [],
         ),
       );
 
-  updateNumber(int index, int phoneIndex) {
-    state.contacts[index] = (
-      state.contacts[index].$1,
-      phoneIndex,
-      state.contacts[index].$3,
-    );
-    emit(AddContactsUpdate(contacts: state.contacts));
+  static String _normalizePhoneNumber(String number) {
+    return number.replaceAll(RegExp(r'[\s\-()+.]'), '');
   }
 
-  toggleSelected(int index, bool toggleSelected) {
-    state.contacts[index] = (
-      state.contacts[index].$1,
-      state.contacts[index].$2,
-      toggleSelected,
+  static AddContactsState _initialState(
+    List<Contact> contacts,
+    List<String> preselectedNumbers,
+  ) {
+    print(preselectedNumbers);
+    final normalizedNumbers = preselectedNumbers
+        .map(_normalizePhoneNumber)
+        .toSet();
+
+    final entities = contacts.indexed.map((e) {
+      final contact = e.$2;
+
+      // Check whether any phone number belonging to this contact
+      // matches the preselected numbers.
+      final isSelected = contact.phones.any(
+        (phone) =>
+            normalizedNumbers.contains(_normalizePhoneNumber(phone.number)),
+      );
+
+      return AddContactEntity(
+        contact: contact,
+        phoneIndex: 0,
+        selected: isSelected,
+        originalIndex: e.$1,
+      );
+    }).toList();
+
+    final allSelected =
+        entities.isNotEmpty && entities.every((e) => e.selected);
+
+    entities.sort((a, b) {
+      if (a.selected != b.selected) {
+        return a.selected ? -1 : 1;
+      }
+      return a.originalIndex.compareTo(b.originalIndex);
+    });
+
+    return AddContactsUpdate(
+      allContacts: entities
+        ..sort((a, b) => a.originalIndex.compareTo(b.originalIndex)),
+      contacts: entities,
+      allSelected: allSelected,
     );
-    emit(AddContactsUpdate(contacts: state.contacts));
+  }
+
+  List<AddContactEntity> _sortContacts(List<AddContactEntity> contacts) {
+    final sorted = List<AddContactEntity>.from(contacts);
+
+    sorted.sort((a, b) {
+      if (a.selected != b.selected) {
+        return a.selected ? -1 : 1;
+      }
+
+      return a.originalIndex.compareTo(b.originalIndex);
+    });
+
+    return sorted;
+  }
+
+  void updateNumber(int index, int phoneIndex) {
+    final entity = state.contacts[index];
+
+    entity.updatePhoneNumber(phoneIndex);
+
+    _emitUpdatedState();
+  }
+
+  void toggleSelected(int index, bool selected) {
+    final entity = state.contacts[index];
+
+    entity.selected = selected;
+
+    _emitUpdatedState();
   }
 
   void searchContacts(String query) {
-    final lowerQuery = query.toLowerCase();
-    final filtered = contacts.where((contact) {
-      final name = contact.displayName.toLowerCase();
-      final phones = contact.phones
+    final lowerQuery = query.trim().toLowerCase();
+
+    if (lowerQuery.isEmpty) {
+      resetFilter();
+      return;
+    }
+
+    final filtered = state.allContacts.where((entity) {
+      final name = entity.contact.displayName.toLowerCase();
+
+      final phones = entity.contact.phones
           .map((p) => p.number)
           .join(' ')
           .toLowerCase();
+
       return name.contains(lowerQuery) || phones.contains(lowerQuery);
     }).toList();
-    emit(
-      AddContactsUpdate(contacts: filtered.map((e) => (e, 0, false)).toList()),
-    );
+
+    emit(state.copyWith(contacts: _sortContacts(filtered)));
   }
 
   void resetFilter() {
-    // to restore full list
+    emit(state.copyWith(contacts: _sortContacts(state.allContacts)));
+  }
+
+  void allSelected() {
+    final newValue = !state.allSelected;
+
+    for (final contact in state.allContacts) {
+      contact.selected = newValue;
+    }
+
     emit(
-      AddContactsUpdate(contacts: contacts.map((e) => (e, 0, false)).toList()),
+      state.copyWith(
+        allSelected: newValue,
+        allContacts: List.from(state.allContacts),
+        contacts: _sortContacts(state.contacts),
+      ),
     );
   }
 
-  allSelected() {
-    state.allSelected = !state.allSelected;
-    for (var i = 0; i < state.contacts.length; i++) {
-      state.contacts[i] = (
-        state.contacts[i].$1,
-        state.contacts[i].$2,
-        state.allSelected,
-      );
-    }
+  void _emitUpdatedState() {
+    final isAllSelected =
+        state.allContacts.isNotEmpty &&
+        state.allContacts.every((contact) => contact.selected);
+
     emit(
-      AddContactsUpdate(
-        contacts: state.contacts,
-        allSelected: state.allSelected,
+      state.copyWith(
+        allSelected: isAllSelected,
+        allContacts: List.from(state.allContacts),
+        contacts: _sortContacts(state.contacts),
       ),
     );
+  }
+
+  List<AddContactEntity> get selectedContacts {
+    return state.allContacts.where((contact) => contact.selected).toList();
   }
 }

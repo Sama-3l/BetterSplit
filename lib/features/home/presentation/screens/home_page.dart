@@ -64,7 +64,7 @@ class HomePage extends StatelessWidget {
                         builder: (context) =>
                             AddTripBottomSheet(currentUser: user),
                       );
-                      if (result) {
+                      if (result != null && result) {
                         cubit.init(user);
                       }
                     },
@@ -154,7 +154,7 @@ class HomePage extends StatelessWidget {
                                   color: ColorsConstants.defaultWhite,
                                   onTap: () {},
                                 ),
-                                const SizedBox(width: 8),
+                                const SizedBox(width: 16),
                                 CircularButton(
                                   icon: CupertinoIcons.add,
                                   color: ColorsConstants.defaultWhite,

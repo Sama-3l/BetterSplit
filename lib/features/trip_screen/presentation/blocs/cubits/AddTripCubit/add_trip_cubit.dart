@@ -63,7 +63,7 @@ class AddTripCubit extends Cubit<AddTripState> {
             backgroundColor: Colors.transparent,
             builder: (context) => AddContactsScreen(
               contacts: contacts,
-              initialUsers: initialUsers ?? [],
+              initialUsers: initialUsers ?? state.users,
             ),
           ) ??
           <UserModel>[];

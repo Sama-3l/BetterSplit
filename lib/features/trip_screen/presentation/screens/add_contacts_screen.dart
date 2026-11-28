@@ -25,7 +25,8 @@ class AddContactsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => AddContactsCubit(contacts: contacts),
+      create: (context) =>
+          AddContactsCubit(contacts: contacts, initialUsers: initialUsers),
       child: BlocBuilder<AddContactsCubit, AddContactsState>(
         builder: (context, state) {
           final cubit = context.read<AddContactsCubit>();
@@ -79,10 +80,14 @@ class AddContactsScreen extends StatelessWidget {
                           icon: CupertinoIcons.check_mark,
                           onTap: () {
                             GoRouter.of(context).pop(
-                              state.contacts.where((e) => e.$3).map((e) {
+                              state.contacts.where((e) => e.selected).map((e) {
                                 String number = "";
                                 for (var num
-                                    in e.$1.phones[e.$2].number.characters) {
+                                    in e
+                                        .contact
+                                        .phones[e.phoneIndex]
+                                        .number
+                                        .characters) {
                                   if ((num.codeUnitAt(0) >= "0".codeUnitAt(0) &&
                                           num.codeUnitAt(0) <=
                                               "9".codeUnitAt(0)) ||
@@ -92,8 +97,8 @@ class AddContactsScreen extends StatelessWidget {
                                 }
                                 return UserModel(
                                   id: Uuid().v4(),
-                                  name: e.$1.displayName,
-                                  userName: e.$1.displayName.split(' ')[0],
+                                  name: e.contact.displayName,
+                                  userName: e.contact.displayName.split(' ')[0],
                                   number: number,
                                   upiID: "",
                                 );
@@ -155,22 +160,22 @@ class AddContactsScreen extends StatelessWidget {
                         separatorBuilder: (_, __) => const SizedBox(height: 12),
                         itemBuilder: (context, index) {
                           final contactKey = ValueKey(
-                            thisContacts[index].$1.id,
+                            thisContacts[index].contact.id,
                           );
                           final isPresent = numbersIncluded.contains(
-                            thisContacts[index].$1.phones,
+                            thisContacts[index].contact.phones,
                           );
                           return AddContactTile(
                             key: contactKey,
-                            user: thisContacts[index].$1,
+                            user: thisContacts[index].contact,
                             selected: isPresent
                                 ? isPresent
-                                : thisContacts[index].$3,
+                                : thisContacts[index].selected,
                             onUpdateSelectedNumber: (value) =>
                                 cubit.updateNumber(
                                   index - 1,
                                   thisContacts[index]
-                                      .$1 // contact
+                                      .contact // contact
                                       .phones
                                       .indexWhere((e) => e.number == value),
                                 ),

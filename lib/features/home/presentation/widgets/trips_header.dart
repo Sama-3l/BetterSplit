@@ -67,7 +67,7 @@ class TripsHeaderWidget extends StatelessWidget {
     return Container(
       height: 60, // since your sliver’s minExtent/maxExtent was 60
       color: ColorsConstants.backgroundBlack,
-      padding: const EdgeInsets.only(left: 16, right: 8),
+      padding: const EdgeInsets.only(left: 16, right: 16),
       alignment: Alignment.center,
       child: Row(
         children: [
@@ -85,7 +85,7 @@ class TripsHeaderWidget extends StatelessWidget {
             color: ColorsConstants.defaultWhite,
             onTap: () => onSearch(""),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: 16),
           CircularButton(
             icon: CupertinoIcons.add,
             color: ColorsConstants.defaultWhite,
