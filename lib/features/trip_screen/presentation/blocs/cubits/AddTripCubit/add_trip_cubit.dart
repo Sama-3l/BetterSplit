@@ -67,9 +67,10 @@ class AddTripCubit extends Cubit<AddTripState> {
             ),
           ) ??
           <UserModel>[];
-      if (usersAdded.isNotEmpty) {
-        emit(state.copyWith(users: usersAdded.map((e) => e.toJson()).toList()));
-      }
+      final currUser = state.users.first;
+      final updateUsers = [currUser];
+      updateUsers.addAll(usersAdded.map((e) => e.toJson()).toList());
+      emit(state.copyWith(users: updateUsers));
     }
   }
 
