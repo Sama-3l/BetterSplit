@@ -79,17 +79,6 @@ class AddContactsScreen extends StatelessWidget {
                         CircularButton(
                           icon: CupertinoIcons.check_mark,
                           onTap: () {
-                            print(
-                              "\n\nHERE:${state.contacts.where((e) => e.selected).map((e) {
-                                String number = "";
-                                for (var num in e.contact.phones[e.phoneIndex].number.characters) {
-                                  if ((num.codeUnitAt(0) >= "0".codeUnitAt(0) && num.codeUnitAt(0) <= "9".codeUnitAt(0)) || num.codeUnitAt(0) == "+".codeUnitAt(0)) {
-                                    number += num;
-                                  }
-                                }
-                                return UserModel(id: Uuid().v4(), name: e.contact.displayName, userName: e.contact.displayName.split(' ')[0], number: number, upiID: "");
-                              }).toList()}",
-                            );
                             GoRouter.of(context).pop(
                               state.contacts.where((e) => e.selected).map((e) {
                                 String number = "";

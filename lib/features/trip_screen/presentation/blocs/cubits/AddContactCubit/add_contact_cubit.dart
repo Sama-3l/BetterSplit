@@ -25,7 +25,6 @@ class AddContactsCubit extends Cubit<AddContactsState> {
     List<Contact> contacts,
     List<String> preselectedNumbers,
   ) {
-    print(preselectedNumbers);
     final normalizedNumbers = preselectedNumbers
         .map(_normalizePhoneNumber)
         .toSet();
