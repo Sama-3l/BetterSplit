@@ -5,6 +5,16 @@ sealed class AddTripState {
   final List<Map<String, dynamic>> users;
   final TripLogo selectedLogo;
 
+  AddTripState copyWith({
+    List<Map<String, dynamic>>? users,
+    TripLogo? selectedLogo,
+  }) {
+    return AddTripUpdate(
+      users: users ?? this.users,
+      selectedLogo: selectedLogo ?? this.selectedLogo,
+    );
+  }
+
   const AddTripState({required this.users, required this.selectedLogo});
 }
 
