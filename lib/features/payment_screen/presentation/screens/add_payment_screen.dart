@@ -59,7 +59,6 @@ class _AddPaymentBottomSheetState extends State<AddPaymentBottomSheet> {
     return BlocBuilder<AddPaymentCubit, AddPaymentState>(
       builder: (context, state) {
         final cubit = context.read<AddPaymentCubit>();
-        // print(widget.trip.payments);
         return Align(
           alignment: Alignment.bottomCenter,
           child: ClipRRect(
@@ -83,7 +82,7 @@ class _AddPaymentBottomSheetState extends State<AddPaymentBottomSheet> {
                         users: widget.trip.users,
                         onApply: () {
                           final peoplePresent = state.userShares.where(
-                            (e) => e.isIncluded,
+                            (e) => e.amount != null && e.amount! > 0,
                           );
 
                           if (peoplePresent.isNotEmpty) {

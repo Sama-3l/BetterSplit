@@ -114,10 +114,6 @@ class _TripScreenState extends State<TripScreen> {
                     trip: state.trip!,
                     currUser: widget.currUser,
                     onAddPayment: () async {
-                      final latestTrip = context
-                          .read<TripScreenCubit>()
-                          .state
-                          .trip!;
                       final result = await showModalBottomSheet(
                         context: context,
                         isScrollControlled: true,
@@ -138,7 +134,7 @@ class _TripScreenState extends State<TripScreen> {
                             ),
                           child: AddPaymentBottomSheet(
                             currUser: widget.currUser,
-                            trip: latestTrip,
+                            trip: state.trip!,
                           ),
                         ),
                       );

@@ -13,7 +13,6 @@ class AddPaymentCubit extends Cubit<AddPaymentState> {
     : super(
         AddPaymentInitial(
           selectedCurrency: '₹',
-          selectedLogo: TripLogo.car,
           paidByUser: null,
           selectedSplitOption: SplitType.equally,
           userShares: [],
@@ -28,7 +27,6 @@ class AddPaymentCubit extends Cubit<AddPaymentState> {
     List<UserShareEntity> userShares,
   ) {
     final newState = AddPaymentUpdateScreen(
-      selectedLogo: state.selectedLogo,
       selectedCurrency: selectedCurrency,
       paidByUser: paidByUser,
       selectedSplitOption: state.selectedSplitOption,
@@ -38,15 +36,6 @@ class AddPaymentCubit extends Cubit<AddPaymentState> {
     );
     emit(newState);
   }
-
-  // addPayment(String title, String amount) {
-  //   print(title);
-  //   print(amount);
-  //   print(state.selectedCurrency);
-  //   print(state.selectedLogo);
-  //   print(state.selectedSplitOption);
-  //   print(state.userShares.map((e) => UserShareModel.fromEntity(e).toJson()));
-  // }
 
   void onCurrencyChange(
     String newCurrency,
@@ -116,6 +105,13 @@ class AddPaymentCubit extends Cubit<AddPaymentState> {
       for (var userShare in state.userShares) {
         if (userShare.isIncluded) {
           userShare.amount = Methods.safeParse(value) / included;
+        }
+      }
+    } else {
+      for (var userShare in state.userShares) {
+        if (userShare.percentage != null && userShare.percentage != 0) {
+          userShare.amount =
+              (userShare.percentage ?? 0) * Methods.safeParse(value) * 0.01;
         }
       }
     }

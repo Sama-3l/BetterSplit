@@ -4,7 +4,6 @@ part of 'add_payment_cubit.dart';
 sealed class AddPaymentState {
   final String paymentName;
   final String amount;
-  final TripLogo selectedLogo;
   final String selectedCurrency;
   final UserEntity? paidByUser;
   final SplitType selectedSplitOption;
@@ -13,7 +12,6 @@ sealed class AddPaymentState {
   const AddPaymentState({
     required this.paymentName,
     required this.amount,
-    required this.selectedLogo,
     required this.selectedCurrency,
     required this.paidByUser,
     required this.selectedSplitOption,
@@ -23,7 +21,6 @@ sealed class AddPaymentState {
   AddPaymentState copyWith({
     String? paymentName,
     String? amount,
-    TripLogo? selectedLogo,
     String? selectedCurrency,
     UserEntity? paidByUser,
     SplitType? selectedSplitOption,
@@ -32,7 +29,6 @@ sealed class AddPaymentState {
     // return the same runtimeType state but updated fields
     if (this is AddPaymentInitial) {
       return AddPaymentInitial(
-        selectedLogo: selectedLogo ?? this.selectedLogo,
         selectedCurrency: selectedCurrency ?? this.selectedCurrency,
         paidByUser: paidByUser ?? this.paidByUser,
         selectedSplitOption: selectedSplitOption ?? this.selectedSplitOption,
@@ -42,7 +38,6 @@ sealed class AddPaymentState {
       );
     } else {
       return AddPaymentUpdateScreen(
-        selectedLogo: selectedLogo ?? this.selectedLogo,
         selectedCurrency: selectedCurrency ?? this.selectedCurrency,
         paidByUser: paidByUser ?? this.paidByUser,
         selectedSplitOption: selectedSplitOption ?? this.selectedSplitOption,
@@ -56,7 +51,6 @@ sealed class AddPaymentState {
 
 final class AddPaymentInitial extends AddPaymentState {
   const AddPaymentInitial({
-    required super.selectedLogo,
     required super.selectedCurrency,
     required super.paidByUser,
     required super.selectedSplitOption,
@@ -68,7 +62,6 @@ final class AddPaymentInitial extends AddPaymentState {
 
 final class AddPaymentUpdateScreen extends AddPaymentState {
   const AddPaymentUpdateScreen({
-    required super.selectedLogo,
     required super.selectedCurrency,
     required super.paidByUser,
     required super.selectedSplitOption,
