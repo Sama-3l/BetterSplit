@@ -266,7 +266,7 @@ class TestingMethods {
   }
 
   static getAllUsers() async {
-    final box = await Hive.openBox<UserModel>('userBox');
+    await Hive.openBox<UserModel>('userBox');
     try {} catch (_) {}
   }
 }
