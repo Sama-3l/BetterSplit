@@ -1,7 +1,7 @@
+import 'package:bettersplitapp/core/utils/common/render_svg.dart';
 import 'package:bettersplitapp/core/utils/constants/enums.dart';
 import 'package:bettersplitapp/core/utils/constants/theme.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 class AddTripSelectLogo extends StatelessWidget {
   final TripLogo selectedLogo;
@@ -51,17 +51,13 @@ class AddTripSelectLogo extends StatelessWidget {
                       borderRadius: BorderRadius.circular(80),
                     ),
                     child: Center(
-                      child: SvgPicture.asset(
-                        logo.icon,
+                      child: RenderSvg(
+                        icon: logo.icon,
                         height: 16,
                         width: 16,
-                        fit: BoxFit.contain,
-                        colorFilter: ColorFilter.mode(
-                          isSelected
-                              ? ColorsConstants.backgroundBlack
-                              : ColorsConstants.accentGreen,
-                          BlendMode.srcIn,
-                        ),
+                        color: isSelected
+                            ? ColorsConstants.backgroundBlack
+                            : ColorsConstants.accentGreen,
                       ),
                     ),
                   ),

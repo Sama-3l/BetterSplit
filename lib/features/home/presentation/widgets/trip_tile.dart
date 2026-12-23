@@ -1,3 +1,4 @@
+import 'package:bettersplitapp/core/utils/common/render_svg.dart';
 import 'package:bettersplitapp/core/utils/constants/enums.dart';
 import 'package:bettersplitapp/core/utils/constants/extensions.dart';
 import 'package:bettersplitapp/core/utils/constants/methods.dart';
@@ -8,7 +9,6 @@ import 'package:bettersplitapp/features/home/domain/entities/user.dart';
 import 'package:bettersplitapp/core/utils/constants/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 class TripTile extends StatelessWidget {
@@ -49,12 +49,9 @@ class TripTile extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Center(
-                    child: SvgPicture.asset(
-                      TripLogo.fromName(trip.icon).icon,
-                      colorFilter: ColorFilter.mode(
-                        ColorsConstants.accentGreen,
-                        BlendMode.srcIn,
-                      ),
+                    child: RenderSvg(
+                      icon: TripLogo.fromName(trip.icon).icon,
+                      color: ColorsConstants.accentGreen,
                       height: 16,
                       width: 16,
                     ),

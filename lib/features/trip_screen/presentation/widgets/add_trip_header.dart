@@ -1,9 +1,9 @@
 import 'package:bettersplitapp/core/utils/common/buttons/circular_button.dart';
 import 'package:bettersplitapp/core/utils/common/buttons/primary_button.dart';
+import 'package:bettersplitapp/core/utils/common/render_svg.dart';
 import 'package:bettersplitapp/core/utils/constants/theme.dart';
 import 'package:bettersplitapp/features/trip_screen/presentation/widgets/horizontal_users_list.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter_svg/svg.dart';
 
 class AddTripHeader extends StatelessWidget {
   final TextEditingController tripNameController;
@@ -89,13 +89,9 @@ class AddTripHeader extends StatelessWidget {
                   child: SizedBox(
                     height: 24,
                     width: 24,
-                    child: SvgPicture.asset(
-                      selectedLogo,
-                      colorFilter: ColorFilter.mode(
-                        ColorsConstants.accentGreen,
-                        BlendMode.srcIn,
-                      ),
-                      fit: BoxFit.contain,
+                    child: RenderSvg(
+                      icon: selectedLogo,
+                      color: ColorsConstants.accentGreen,
                     ),
                   ),
                 ),

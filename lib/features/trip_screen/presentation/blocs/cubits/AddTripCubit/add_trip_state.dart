@@ -18,10 +18,6 @@ sealed class AddTripState {
   const AddTripState({required this.users, required this.selectedLogo});
 }
 
-final class AddTripInitial extends AddTripState {
-  const AddTripInitial({required super.users, required super.selectedLogo});
-}
-
 final class AddTripUpdate extends AddTripState {
   const AddTripUpdate({required super.users, required super.selectedLogo});
 }

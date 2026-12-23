@@ -5,10 +5,8 @@ import 'package:bettersplitapp/features/home/domain/models/local/user_model_loca
 import 'package:bettersplitapp/features/login/data/usecases/save_user_usecase.dart';
 import 'package:bettersplitapp/features/trip_screen/data/usecases/save_trip_usecase.dart';
 import 'package:bettersplitapp/features/trip_screen/domain/entities/trip.dart';
-import 'package:bettersplitapp/features/trip_screen/presentation/screens/add_contacts_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_contacts/flutter_contacts.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uuid/uuid.dart';
 
@@ -23,7 +21,7 @@ class AddTripCubit extends Cubit<AddTripState> {
     this.saveTripUseCase,
     this.saveUserUseCase,
     this.getUserByNumberUsecase,
-  ) : super(AddTripInitial(users: [], selectedLogo: TripLogo.car));
+  ) : super(AddTripUpdate(users: [], selectedLogo: TripLogo.car));
 
   init(UserEntity currentUser, {bool editTrip = false, TripEntity? trip}) {
     if (editTrip) {
@@ -47,30 +45,13 @@ class AddTripCubit extends Cubit<AddTripState> {
   changeSelectedLogo(TripLogo logo) =>
       emit(AddTripUpdate(users: state.users, selectedLogo: logo));
 
-  addFriends(
-    BuildContext context, {
-    List<Map<String, dynamic>>? initialUsers,
-  }) async {
-    if (await FlutterContacts.requestPermission()) {
-      List<Contact> contacts = await FlutterContacts.getContacts(
-        withProperties: true,
+  void setFriends(List<UserModel> picked) {
+    if (picked.isNotEmpty) {
+      emit(
+        state.copyWith(
+          users: [state.users.first, ...picked.map((u) => u.toJson())],
+        ),
       );
-      List<UserModel> usersAdded = [];
-      usersAdded =
-          await showModalBottomSheet(
-            context: context,
-            isScrollControlled: true,
-            backgroundColor: Colors.transparent,
-            builder: (context) => AddContactsScreen(
-              contacts: contacts,
-              initialUsers: initialUsers ?? state.users,
-            ),
-          ) ??
-          <UserModel>[];
-      final currUser = state.users.first;
-      final updateUsers = [currUser];
-      updateUsers.addAll(usersAdded.map((e) => e.toJson()).toList());
-      emit(state.copyWith(users: updateUsers));
     }
   }
 

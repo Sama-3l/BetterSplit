@@ -4,12 +4,14 @@ import 'package:bettersplitapp/features/home/domain/entities/user.dart';
 import 'package:bettersplitapp/features/home/domain/models/local/user_model_local.dart';
 import 'package:bettersplitapp/features/trip_screen/domain/entities/trip.dart';
 import 'package:bettersplitapp/features/trip_screen/presentation/blocs/cubits/AddTripCubit/add_trip_cubit.dart';
+import 'package:bettersplitapp/features/trip_screen/presentation/screens/add_contacts_screen.dart';
 import 'package:bettersplitapp/features/trip_screen/presentation/widgets/add_trip_header.dart';
 import 'package:bettersplitapp/features/trip_screen/presentation/widgets/add_trip_select_logo.dart';
 import 'package:bettersplitapp/features/trip_screen/presentation/widgets/friend_tile.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_contacts/flutter_contacts.dart';
 
 class AddTripBottomSheet extends StatefulWidget {
   final UserEntity currentUser;
@@ -41,6 +43,19 @@ class _AddTripBottomSheetState extends State<AddTripBottomSheet> {
       editTrip: widget.editTrip,
       trip: widget.trip,
     );
+  }
+
+  Future<void> _addFriends() async {
+    final cubit = context.read<AddTripCubit>();
+    if (!await FlutterContacts.requestPermission() || !mounted) return;
+
+    final picked = await showModalBottomSheet<List<UserModel>>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => AddContactsScreen(initialUsers: cubit.state.users),
+    );
+    if (picked != null) cubit.setFriends(picked);
   }
 
   @override
@@ -101,17 +116,7 @@ class _AddTripBottomSheetState extends State<AddTripBottomSheet> {
                           ),
                           const Spacer(),
                           InkWell(
-                            onTap: () => cubit.addFriends(
-                              context,
-                              initialUsers: !widget.editTrip
-                                  ? null
-                                  : widget.trip?.users
-                                        .map(
-                                          (e) =>
-                                              UserModel.fromEntity(e).toJson(),
-                                        )
-                                        .toList(),
-                            ),
+                            onTap: () => _addFriends(),
                             child: Padding(
                               padding: const EdgeInsets.all(8.0),
                               child: Icon(

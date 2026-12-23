@@ -11,7 +11,7 @@ import 'package:go_router/go_router.dart';
 class AppRouter {
   final GoRouter router = GoRouter(
     routes: [
-      _route(Routes.homeScreen, (state) => ContentView()),
+      _route(Routes.homeScreen, (state) => const ContentView()),
       _route(Routes.tripScreen, (state) {
         final extra = state.extra as Map<String, dynamic>;
         return TripScreen(

@@ -11,14 +11,14 @@ abstract class Fonts {
   static String get fustat => 'Fustat';
 }
 
-abstract class ColorsConstants {
-  static Color get accentGreen => const Color(0xff24F07D);
-  static Color get surfaceGreen => const Color(0xFF22D672);
-  static Color get backgroundBlack => const Color(0xFF0D0A08);
-  static Color get onSurfaceBlack => const Color(0xFF262626);
-  static Color get surfaceBlack => const Color(0xFF1A1A1A);
-  static Color get defaultWhite => const Color(0xFFFFFFFF);
-  static Color get warningRed => const Color(0xFFF63837);
+abstract final class ColorsConstants {
+  static const accentGreen = Color(0xff24F07D);
+  static const surfaceGreen = Color(0xFF22D672);
+  static const backgroundBlack = Color(0xFF0D0A08);
+  static const onSurfaceBlack = Color(0xFF262626);
+  static const surfaceBlack = Color(0xFF1A1A1A);
+  static const defaultWhite = Color(0xFFFFFFFF);
+  static const warningRed = Color(0xFFF63837);
 }
 
 class TextStyles {
