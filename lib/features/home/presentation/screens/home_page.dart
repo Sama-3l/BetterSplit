@@ -184,7 +184,6 @@ class HomePage extends StatelessWidget {
                           sliver: SliverList.separated(
                             separatorBuilder: (context, index) => Column(
                               children: [
-                                const SizedBox(height: 16),
                                 Container(
                                   height: 1,
                                   color: ColorsConstants.defaultWhite
@@ -193,7 +192,6 @@ class HomePage extends StatelessWidget {
                                     horizontal: 16,
                                   ),
                                 ),
-                                const SizedBox(height: 16),
                               ],
                             ),
                             itemCount: state.trips.length,
@@ -208,22 +206,14 @@ class HomePage extends StatelessWidget {
                                   color: ColorsConstants.warningRed,
                                   alignment: Alignment.centerRight,
                                   padding: const EdgeInsets.symmetric(
-                                    horizontal: 32,
+                                    horizontal: 24,
                                   ),
                                   child: Icon(
                                     CupertinoIcons.delete,
-                                    color: ColorsConstants.backgroundBlack,
+                                    color: ColorsConstants.defaultWhite,
                                   ),
                                 ),
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 16.0,
-                                  ),
-                                  child: TripTile(
-                                    trip: trip,
-                                    currentUser: user,
-                                  ),
-                                ),
+                                child: TripTile(trip: trip, currentUser: user),
                               );
                             },
                           ),
