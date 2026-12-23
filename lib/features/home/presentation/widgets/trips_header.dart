@@ -27,7 +27,7 @@ class TripsHeaderDelegate extends SliverPersistentHeaderDelegate {
   ) {
     return Container(
       color: ColorsConstants.backgroundBlack, // keep consistent with background
-      padding: const EdgeInsets.only(left: 16, right: 8),
+      padding: const EdgeInsets.only(left: 16, right: 16),
       alignment: Alignment.center,
       child: Row(
         children: [
@@ -85,7 +85,7 @@ class TripsHeaderWidget extends StatelessWidget {
             color: ColorsConstants.defaultWhite,
             onTap: () => onSearch(""),
           ),
-          const SizedBox(width: 16),
+          const SizedBox(width: 12),
           CircularButton(
             icon: CupertinoIcons.add,
             color: ColorsConstants.defaultWhite,

@@ -62,6 +62,7 @@ class AddContactsScreen extends StatelessWidget {
                           alignment: Alignment.centerLeft,
                           child: CircularButton(
                             icon: CupertinoIcons.arrow_left,
+                            backgroundColor: CupertinoColors.transparent,
                             onTap: () =>
                                 GoRouter.of(context).pop(<UserModel>[]),
                             color: ColorsConstants.backgroundBlack,
@@ -78,6 +79,7 @@ class AddContactsScreen extends StatelessWidget {
                         const Spacer(),
                         CircularButton(
                           icon: CupertinoIcons.check_mark,
+                          backgroundColor: CupertinoColors.transparent,
                           onTap: () {
                             GoRouter.of(context).pop(
                               state.contacts.where((e) => e.selected).map((e) {

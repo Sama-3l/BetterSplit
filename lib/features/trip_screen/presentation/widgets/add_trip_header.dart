@@ -37,6 +37,7 @@ class AddTripHeader extends StatelessWidget {
           Align(
             alignment: Alignment.centerLeft,
             child: CircularButton(
+              backgroundColor: CupertinoColors.transparent,
               icon: CupertinoIcons.arrow_left,
               onTap: () => onCancel(),
               color: ColorsConstants.backgroundBlack,

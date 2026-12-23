@@ -44,6 +44,7 @@ class TopBar extends StatelessWidget {
                 onTap: () => GoRouter.of(context).pop(),
                 icon: CupertinoIcons.arrow_left,
                 size: size,
+                backgroundColor: Colors.transparent,
                 color: ColorsConstants.backgroundBlack,
               ),
             ),

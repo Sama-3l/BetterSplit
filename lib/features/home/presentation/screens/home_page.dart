@@ -154,7 +154,7 @@ class HomePage extends StatelessWidget {
                                   color: ColorsConstants.defaultWhite,
                                   onTap: () {},
                                 ),
-                                const SizedBox(width: 16),
+                                const SizedBox(width: 12),
                                 CircularButton(
                                   icon: CupertinoIcons.add,
                                   color: ColorsConstants.defaultWhite,
