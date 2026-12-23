@@ -87,11 +87,16 @@ class AddContactsCubit extends Cubit<AddContactsState> {
     _emitUpdatedState();
   }
 
-  void toggleSelected(int index, bool selected) {
+  void toggleSelected(
+    int index,
+    bool selected,
+    TextEditingController controller,
+  ) {
     final entity = state.contacts[index];
 
     entity.selected = selected;
-
+    controller.clear();
+    resetFilter();
     _emitUpdatedState();
   }
 

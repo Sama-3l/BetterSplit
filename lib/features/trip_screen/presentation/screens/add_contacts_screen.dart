@@ -180,7 +180,7 @@ class AddContactsScreen extends StatelessWidget {
                                       .indexWhere((e) => e.number == value),
                                 ),
                             onSelected: (value) =>
-                                cubit.toggleSelected(index, value),
+                                cubit.toggleSelected(index, value, controller),
                           );
                         },
                       ),
