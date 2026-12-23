@@ -88,7 +88,7 @@ class _AddTripBottomSheetState extends State<AddTripBottomSheet> {
                   const SizedBox(height: 16),
                   if (!widget.editTrip) ...[
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                      padding: const EdgeInsets.only(left: 16.0, right: 8),
                       child: Row(
                         children: [
                           Text(
@@ -112,20 +112,27 @@ class _AddTripBottomSheetState extends State<AddTripBottomSheet> {
                                         )
                                         .toList(),
                             ),
-                            child: Icon(
-                              CupertinoIcons.person_crop_circle_badge_plus,
-                              size: 16,
-                              color: ColorsConstants.defaultWhite,
+                            child: Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Icon(
+                                CupertinoIcons.person_crop_circle_badge_plus,
+                                size: 20,
+                                color: ColorsConstants.defaultWhite,
+                              ),
                             ),
                           ),
                         ],
                       ),
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 12),
 
                     Container(
                       margin: EdgeInsets.symmetric(horizontal: 16),
-                      padding: EdgeInsets.all(12),
+                      clipBehavior: Clip.antiAlias,
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 6,
+                      ),
                       decoration: BoxDecoration(
                         color: ColorsConstants.surfaceBlack,
                         borderRadius: BorderRadius.circular(8),
@@ -135,7 +142,7 @@ class _AddTripBottomSheetState extends State<AddTripBottomSheet> {
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
                         itemCount: state.users.length,
-                        separatorBuilder: (_, __) => const SizedBox(height: 12),
+                        separatorBuilder: (_, __) => const SizedBox(height: 8),
                         itemBuilder: (context, index) {
                           final user = state.users[index];
                           return Dismissible(
@@ -155,7 +162,12 @@ class _AddTripBottomSheetState extends State<AddTripBottomSheet> {
                                 color: ColorsConstants.defaultWhite,
                               ),
                             ),
-                            child: FriendTile(user: user),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                vertical: 12.0,
+                              ),
+                              child: FriendTile(user: user),
+                            ),
                           );
                         },
                       ),

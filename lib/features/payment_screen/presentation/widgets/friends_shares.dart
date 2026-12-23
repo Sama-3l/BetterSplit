@@ -73,7 +73,7 @@ class _FriendsSharesState extends State<FriendsShares> {
     final state = context.read<AddPaymentCubit>().state;
     return Container(
       margin: const EdgeInsets.all(16),
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: ColorsConstants.surfaceBlack,
         borderRadius: BorderRadius.circular(8),
@@ -98,10 +98,10 @@ class _FriendsSharesState extends State<FriendsShares> {
                 ),
               ],
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 20),
           ],
           ListView.separated(
-            separatorBuilder: (context, index) => SizedBox(height: 12),
+            separatorBuilder: (context, index) => SizedBox(height: 20),
             physics: const NeverScrollableScrollPhysics(),
             shrinkWrap: true,
             itemCount: state.userShares.length,
