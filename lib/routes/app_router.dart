@@ -4,37 +4,34 @@ import 'package:bettersplitapp/features/main_app/presentation/screens/main_app.d
 import 'package:bettersplitapp/features/trip_screen/domain/entities/trip.dart';
 import 'package:bettersplitapp/features/trip_screen/presentation/screens/trip_screen.dart';
 import 'package:bettersplitapp/routes/app_route_constants.dart';
+import 'package:bettersplitapp/routes/slide_page_transition.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 class AppRouter {
-  GoRouter router = GoRouter(
+  final GoRouter router = GoRouter(
     routes: [
-      GoRoute(
-        name: Routes.homeScreen,
-        path: Routes.homeScreen,
-        pageBuilder: (context, state) => MaterialPage(child: ContentView()),
-      ),
-      GoRoute(
-        name: Routes.tripScreen,
-        path: Routes.tripScreen, // e.g. '/trip'
-        pageBuilder: (context, state) {
-          // retrieve trip + currUser from state.extra
-          final extra = state.extra as Map<String, dynamic>;
-          final trip = extra['trip'] as TripEntity;
-          final currUser = extra['currUser'] as UserEntity;
-
-          return MaterialPage(
-            key: state.pageKey,
-            child: TripScreen(trip: trip, currUser: currUser),
-          );
-        },
-      ),
-      GoRoute(
-        name: Routes.aboutTheApp,
-        path: Routes.aboutTheApp,
-        pageBuilder: (context, state) => MaterialPage(child: AboutTheApp()),
-      ),
+      _route(Routes.homeScreen, (state) => ContentView()),
+      _route(Routes.tripScreen, (state) {
+        final extra = state.extra as Map<String, dynamic>;
+        return TripScreen(
+          trip: extra['trip'] as TripEntity,
+          currUser: extra['currUser'] as UserEntity,
+        );
+      }),
+      _route(Routes.aboutTheApp, (state) => AboutTheApp()),
     ],
   );
+
+  static GoRoute _route(String route, Widget Function(GoRouterState) builder) {
+    return GoRoute(
+      name: route,
+      path: route,
+      pageBuilder: (context, state) => SlidePage(
+        key: state.pageKey,
+        name: state.name,
+        child: builder(state),
+      ),
+    );
+  }
 }

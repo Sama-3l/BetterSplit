@@ -189,7 +189,8 @@ class PaymentsList extends StatelessWidget {
                                     s.isIncluded ||
                                     (s.amount != null && s.amount != 0);
                               }
-                              final newTrip = Methods.addPayment(
+                              print("here");
+                              Methods.addPayment(
                                 title: trip
                                     .payments[trip.payments.length - 1 - index]
                                     .title,
@@ -207,7 +208,9 @@ class PaymentsList extends StatelessWidget {
                                 currPayment: trip
                                     .payments[trip.payments.length - 1 - index],
                               );
-                              cubit.updateTrip(newTrip);
+                              print(trip.ledger);
+                              print(trip.payments);
+                              cubit.updateTrip(trip);
                             },
                             background: Container(
                               color: ColorsConstants.warningRed,

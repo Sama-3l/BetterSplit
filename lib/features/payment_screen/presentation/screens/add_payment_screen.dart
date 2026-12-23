@@ -1,5 +1,5 @@
 import 'package:bettersplitapp/core/utils/common/textfield.dart';
-import 'package:bettersplitapp/core/utils/constants/currency_formatter.dart';
+import 'package:bettersplitapp/core/utils/constants/formatters.dart';
 import 'package:bettersplitapp/core/utils/constants/methods.dart';
 import 'package:bettersplitapp/core/utils/constants/theme.dart';
 import 'package:bettersplitapp/features/home/domain/entities/user.dart';
@@ -91,14 +91,15 @@ class _AddPaymentBottomSheetState extends State<AddPaymentBottomSheet> {
                                   s.isIncluded ||
                                   (s.amount != null && s.amount != 0);
                             }
-                            final payment = Methods.addPayment(
+
+                            Methods.addPayment(
                               title: _paymentNameController.text,
                               trip: widget.trip,
                               paidByUser: state.paidByUser!,
                               amount: Methods.safeParse(state.amount),
                               userShares: state.userShares,
                             );
-                            Navigator.of(context).pop(payment);
+                            Navigator.of(context).pop(true);
                           }
                         },
                       ),

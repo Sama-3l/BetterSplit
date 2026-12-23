@@ -139,8 +139,9 @@ class _TripScreenState extends State<TripScreen> {
                         ),
                       );
                       // print((result as TripEntity?)!.netBalance);
-                      if (result != null) {
-                        cubit.updateTrip((result as TripEntity?)!);
+
+                      if (result != null && result) {
+                        cubit.updateTrip(widget.trip);
                       }
                     },
                   ),

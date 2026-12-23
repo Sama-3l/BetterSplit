@@ -1,4 +1,4 @@
-import 'package:bettersplitapp/core/utils/constants/currency_formatter.dart';
+import 'package:bettersplitapp/core/utils/constants/formatters.dart';
 import 'package:bettersplitapp/core/utils/constants/enums.dart';
 import 'package:bettersplitapp/core/utils/constants/methods.dart';
 import 'package:bettersplitapp/features/home/domain/entities/user.dart';

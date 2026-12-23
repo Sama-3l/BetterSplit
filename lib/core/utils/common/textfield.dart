@@ -56,18 +56,18 @@ class _InputFieldState extends State<InputField> with TickerProviderStateMixin {
     );
   }
 
-  void _togglePicker() {
-    setState(() {
-      showPicker = !showPicker;
+  // void _togglePicker() {
+  //   setState(() {
+  //     showPicker = !showPicker;
 
-      if (showPicker && widget.selectedCurrency != null) {
-        final index = currencies.indexWhere(
-          (c) => c.$2 == widget.selectedCurrency!,
-        );
-        currencyController.jumpToItem(index);
-      }
-    });
-  }
+  //     if (showPicker && widget.selectedCurrency != null) {
+  //       final index = currencies.indexWhere(
+  //         (c) => c.$2 == widget.selectedCurrency!,
+  //       );
+  //       currencyController.jumpToItem(index);
+  //     }
+  //   });
+  // }
 
   @override
   void dispose() {
@@ -99,30 +99,30 @@ class _InputFieldState extends State<InputField> with TickerProviderStateMixin {
           ],
           Row(
             children: [
-              if (widget.onCurrencyChange != null) ...[
-                InkWell(
-                  onTap: _togglePicker,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 12,
-                      horizontal: 16,
-                    ),
-                    decoration: BoxDecoration(
-                      color: onSurfaceBlack,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Text(
-                      widget.selectedCurrency ?? '',
-                      style: TextStyles.fustatBold.copyWith(
-                        fontSize: 12,
-                        letterSpacing: -0.5,
-                        color: defaultWhite,
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 8),
-              ],
+              // if (widget.onCurrencyChange != null) ...[
+              //   InkWell(
+              //     onTap: _togglePicker,
+              //     child: Container(
+              //       padding: const EdgeInsets.symmetric(
+              //         vertical: 12,
+              //         horizontal: 16,
+              //       ),
+              //       decoration: BoxDecoration(
+              //         color: onSurfaceBlack,
+              //         borderRadius: BorderRadius.circular(8),
+              //       ),
+              //       child: Text(
+              //         widget.selectedCurrency ?? '',
+              //         style: TextStyles.fustatBold.copyWith(
+              //           fontSize: 12,
+              //           letterSpacing: -0.5,
+              //           color: defaultWhite,
+              //         ),
+              //       ),
+              //     ),
+              //   ),
+              //   const SizedBox(width: 8),
+              // ],
               Expanded(
                 child: TextField(
                   onChanged: widget.onChanged,

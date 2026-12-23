@@ -1,6 +1,30 @@
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
+class PercentageInputFormatter extends TextInputFormatter {
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    final text = newValue.text;
+
+    if (!RegExp(r'^\d*\.?\d*$').hasMatch(text)) {
+      return oldValue;
+    }
+
+    if (text.isNotEmpty) {
+      final value = double.tryParse(text);
+
+      if (value != null && value > 100) {
+        return oldValue;
+      }
+    }
+
+    return newValue;
+  }
+}
+
 class CurrencyInputFormatter extends TextInputFormatter {
   final String currency;
 

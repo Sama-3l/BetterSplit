@@ -1,5 +1,5 @@
-import 'package:bettersplitapp/core/utils/constants/currency_formatter.dart';
 import 'package:bettersplitapp/core/utils/constants/enums.dart';
+import 'package:bettersplitapp/core/utils/constants/formatters.dart';
 import 'package:bettersplitapp/features/home/domain/entities/user.dart';
 import 'package:bettersplitapp/features/home/domain/models/local/user_model_local.dart';
 import 'package:bettersplitapp/features/payment_screen/domain/entities/payment.dart';
@@ -151,7 +151,23 @@ class Methods {
     }
   }
 
-  static TripEntity addPayment({
+  static Map<String, double> calculateNetBalance(List<PaymentEntity> payments) {
+    final netBalance = <String, double>{};
+    for (var payment in payments) {
+      netBalance[payment.payer.number] =
+          (netBalance[payment.payer.number] ?? 0) - payment.amount;
+      for (final share in payment.shares) {
+        if (share.isIncluded) {
+          netBalance[share.user.number] =
+              (netBalance[share.user.number] ?? 0) + (share.amount ?? 0);
+        }
+      }
+      print(netBalance);
+    }
+    return netBalance;
+  }
+
+  static void addPayment({
     required String title,
     required TripEntity trip,
     required UserEntity paidByUser,
@@ -160,94 +176,69 @@ class Methods {
     PaymentEntity? currPayment,
     bool delete = false,
   }) {
-    final netBalance = Map<String, double>.from(trip.netBalance);
     if (delete) {
-      netBalance[paidByUser.number] =
-          (netBalance[paidByUser.number] ?? 0) - amount;
-      for (final share in userShares) {
-        if (share.isIncluded) {
-          netBalance[share.user.number] =
-              (netBalance[share.user.number] ?? 0) + (share.amount ?? 0);
-        }
-      }
+      trip.payments.removeWhere((e) => e.id == currPayment!.id);
     } else {
-      netBalance[paidByUser.number] =
-          (netBalance[paidByUser.number] ?? 0) + amount;
-      for (final share in userShares) {
-        if (share.isIncluded) {
-          netBalance[share.user.number] =
-              (netBalance[share.user.number] ?? 0) - (share.amount ?? 0);
-        }
-      }
-    }
-
-    final sortedByValueAscending =
-        netBalance.entries.map((e) => {'key': e.key, 'value': e.value}).toList()
-          ..sort(
-            (a, b) => (a['value'] as double).compareTo(b['value'] as double),
-          );
-
-    final userLookup = {for (var u in trip.users) u.number: u};
-    int left = 0;
-    int right = sortedByValueAscending.length - 1;
-    final List<LedgerEntity> newLedger = [];
-
-    while (left < right) {
-      double debit = -((sortedByValueAscending[left]['value']) as double);
-      double credit = (sortedByValueAscending[right]['value']) as double;
-      double settlement = debit < credit ? debit : credit;
-      sortedByValueAscending[left]['value'] =
-          (sortedByValueAscending[left]['value'] as double) + settlement;
-      sortedByValueAscending[right]['value'] =
-          (sortedByValueAscending[right]['value'] as double) - settlement;
-
-      if (settlement > 0) {
-        final payer = userLookup[sortedByValueAscending[left]['key'] as String];
-        final receiver =
-            userLookup[sortedByValueAscending[right]['key'] as String];
-        if (payer != null && receiver != null) {
-          final ledgerEntry = LedgerEntity(
-            id: Uuid().v4(),
-            trip: trip,
-            payer: payer,
-            friend: receiver,
-            amount: settlement,
-          );
-          newLedger.add(ledgerEntry);
-        }
-      }
-
-      if (((sortedByValueAscending[left]['value']) as double).abs() < 1e-9) {
-        left++;
-      }
-      if (((sortedByValueAscending[right]['value']) as double).abs() < 1e-9) {
-        right--;
-      }
-    }
-
-    List<PaymentEntity> newPayments;
-    if (delete) {
-      newPayments = trip.payments
-          .where((e) => e.id != currPayment!.id)
-          .toList();
-    } else {
-      final payment = PaymentEntity(
-        id: Uuid().v4(),
-        title: title,
-        amount: amount,
-        payer: paidByUser,
-        shares: userShares,
-        date: DateTime.now(),
-        settled: false,
+      trip.payments.add(
+        PaymentEntity(
+          id: Uuid().v4(),
+          title: title,
+          amount: amount,
+          payer: paidByUser,
+          shares: userShares,
+          date: DateTime.now(),
+          settled: false,
+        ),
       );
-      newPayments = [...trip.payments, payment];
     }
+    trip.ledger.clear();
+    final netBalance = calculateNetBalance(trip.payments);
 
-    return trip.copyWith(
-      netBalance: netBalance,
-      ledger: newLedger,
-      payments: newPayments,
-    );
+    final usersMap = <String, UserEntity>{
+      for (final u in trip.users) u.number: u,
+    };
+    final sorted =
+        netBalance.entries.map((e) => (id: e.key, bal: e.value)).toList()
+          ..sort((a, b) => a.bal.compareTo(b.bal));
+
+    // final sortedByValueAscending =
+    //     netBalance.entries.map((e) => {'key': e.key, 'value': e.value}).toList()
+    //       ..sort(
+    //         (a, b) => (a['value'] as double).compareTo(b['value'] as double),
+    //       );
+
+    // final userLookup = {for (var u in trip.users) u.number: u};
+    const eps = 0.005;
+    final ids = sorted.map((e) => e.id).toList();
+    final bal = sorted.map((e) => e.bal).toList();
+
+    int lo = 0, hi = bal.length - 1;
+    while (lo < hi) {
+      if (bal[lo].abs() < eps) {
+        lo++;
+        continue;
+      }
+      if (bal[hi].abs() < eps) {
+        hi--;
+        continue;
+      }
+
+      final amount = bal[hi] < -bal[lo]
+          ? bal[hi]
+          : -bal[lo]; // min(creditor, debt)
+
+      trip.ledger.add(
+        LedgerEntity(
+          id: Uuid().v4(),
+          trip: trip,
+          payer: usersMap[ids[hi]]!,
+          friend: usersMap[ids[lo]]!,
+          amount: amount,
+        ),
+      );
+      bal[lo] += amount;
+      bal[hi] -= amount;
+    }
   }
 
   static double getExpenditure(List<TripEntity> entities, UserEntity currUser) {

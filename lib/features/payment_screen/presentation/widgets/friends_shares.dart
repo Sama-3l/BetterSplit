@@ -1,6 +1,6 @@
 import 'package:bettersplitapp/core/utils/common/buttons/toggle_button.dart';
 import 'package:bettersplitapp/core/utils/common/textfield.dart';
-import 'package:bettersplitapp/core/utils/constants/currency_formatter.dart';
+import 'package:bettersplitapp/core/utils/constants/formatters.dart';
 import 'package:bettersplitapp/core/utils/constants/enums.dart';
 import 'package:bettersplitapp/core/utils/constants/methods.dart';
 import 'package:bettersplitapp/core/utils/constants/theme.dart';
@@ -209,6 +209,7 @@ class _FriendsSharesState extends State<FriendsShares> {
                             controller: controller,
                             textInputType: TextInputType.number,
                             hintText: '0',
+                            formatters: [PercentageInputFormatter()],
                             suffixIcon: Align(
                               alignment: Alignment.centerRight,
                               child: Padding(
