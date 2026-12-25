@@ -35,7 +35,7 @@ class CustomTabBar extends StatelessWidget {
                   filledIcon: CupertinoIcons.house_fill,
                   onSelected: onTabSelected,
                 ),
-                const SizedBox(width: 24),
+                const SizedBox(width: 16),
                 TabBarButton(
                   index: 1,
                   selectedIndex: selectedIndex,
@@ -43,7 +43,7 @@ class CustomTabBar extends StatelessWidget {
                   filledIcon: CupertinoIcons.person_2_fill,
                   onSelected: onTabSelected,
                 ),
-                const SizedBox(width: 24),
+                const SizedBox(width: 16),
                 TabBarButton(
                   index: 2,
                   selectedIndex: selectedIndex,
@@ -113,7 +113,7 @@ class TabBarButton extends StatelessWidget {
       onTap: () => onSelected(index),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
           color: isSelected
               ? ColorsConstants.accentGreen
