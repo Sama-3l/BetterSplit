@@ -109,14 +109,10 @@ class _FriendsSharesState extends State<FriendsShares> {
               final userShare = state.userShares[index];
               final controller = controllers[userShare.user.id]!;
               final focusNode = focusNodes[userShare.user.id]!;
-              final focusNotifier = ValueNotifier<bool>(focusNode.hasFocus);
 
-              focusNode.addListener(() {
-                focusNotifier.value = focusNode.hasFocus;
-              });
-              return ValueListenableBuilder<bool>(
-                valueListenable: focusNotifier,
-                builder: (context, value, _) {
+              return ListenableBuilder(
+                listenable: focusNode,
+                builder: (context, _) {
                   return Row(
                     children: [
                       WidgetDecider.buildCircle(
@@ -187,7 +183,7 @@ class _FriendsSharesState extends State<FriendsShares> {
                                 state.selectedCurrency,
                                 style: TextStyles.fustatBold.copyWith(
                                   fontSize: 12,
-                                  color: focusNotifier.value
+                                  color: focusNode.hasFocus
                                       ? ColorsConstants.defaultWhite
                                       : ColorsConstants.defaultWhite.withValues(
                                           alpha: 0.5,
@@ -218,7 +214,7 @@ class _FriendsSharesState extends State<FriendsShares> {
                                   '%',
                                   style: TextStyles.fustatBold.copyWith(
                                     fontSize: 12,
-                                    color: focusNotifier.value
+                                    color: focusNode.hasFocus
                                         ? ColorsConstants.defaultWhite
                                         : ColorsConstants.defaultWhite
                                               .withValues(alpha: 0.5),

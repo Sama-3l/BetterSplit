@@ -55,6 +55,7 @@ class _AddPaymentBottomSheetState extends State<AddPaymentBottomSheet> {
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.of(context).size.height * 0.9;
+    final keyboardHeight = MediaQuery.viewInsetsOf(context).bottom;
 
     return BlocBuilder<AddPaymentCubit, AddPaymentState>(
       builder: (context, state) {
@@ -71,78 +72,79 @@ class _AddPaymentBottomSheetState extends State<AddPaymentBottomSheet> {
               color: ColorsConstants.backgroundBlack,
               child: SafeArea(
                 top: false,
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.only(bottom: 32),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      AddPaymentHeader(
-                        paymentName: _paymentNameController,
-                        trip: widget.trip,
-                        users: widget.trip.users,
-                        onApply: () {
-                          final peoplePresent = state.userShares.where(
-                            (e) => e.amount != null && e.amount! > 0,
-                          );
-
-                          if (peoplePresent.isNotEmpty) {
-                            for (var s in state.userShares) {
-                              s.isIncluded =
-                                  s.isIncluded ||
-                                  (s.amount != null && s.amount != 0);
-                            }
-
-                            Methods.addPayment(
-                              title: _paymentNameController.text,
-                              trip: widget.trip,
-                              paidByUser: state.paidByUser!,
-                              amount: Methods.safeParse(state.amount),
-                              userShares: state.userShares,
+                child: Padding(
+                  padding: EdgeInsets.only(bottom: keyboardHeight),
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.only(bottom: 32),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        AddPaymentHeader(
+                          paymentName: _paymentNameController,
+                          trip: widget.trip,
+                          users: widget.trip.users,
+                          onApply: () {
+                            final peoplePresent = state.userShares.where(
+                              (e) => e.amount != null && e.amount! > 0,
                             );
-                            Navigator.of(context).pop(true);
-                          }
-                        },
-                      ),
 
-                      const SizedBox(height: 16),
+                            if (peoplePresent.isNotEmpty) {
+                              for (var s in state.userShares) {
+                                s.isIncluded =
+                                    s.isIncluded ||
+                                    (s.amount != null && s.amount != 0);
+                              }
 
-                      Column(
-                        children: [
-                          InputField(
-                            title: "Payment Name",
-                            hintText: "Dominos",
-                            controller: _paymentNameController,
-                            maxLength: 20,
-                          ),
-                          const SizedBox(height: 16),
-                          InputField(
-                            title: "Amount",
-                            hintText: "300.00",
-                            textInputType: TextInputType.number,
-                            formatters: [
-                              CurrencyInputFormatter(state.selectedCurrency),
-                            ],
-                            controller: _amountController,
-                            selectedCurrency: state.selectedCurrency,
-                            onCurrencyChange: (value) => cubit.onCurrencyChange(
-                              value,
-                              _amountController,
+                              Methods.addPayment(
+                                title: _paymentNameController.text,
+                                trip: widget.trip,
+                                paidByUser: state.paidByUser!,
+                                amount: Methods.safeParse(state.amount),
+                                userShares: state.userShares,
+                              );
+                              Navigator.of(context).pop(true);
+                            }
+                          },
+                        ),
+
+                        const SizedBox(height: 16),
+
+                        Column(
+                          children: [
+                            InputField(
+                              title: "Payment Name",
+                              hintText: "Dominos",
+                              controller: _paymentNameController,
+                              maxLength: 20,
                             ),
-                          ),
-                        ],
-                      ),
+                            const SizedBox(height: 16),
+                            InputField(
+                              title: "Amount",
+                              hintText: "300.00",
+                              textInputType: TextInputType.number,
+                              formatters: [
+                                CurrencyInputFormatter(state.selectedCurrency),
+                              ],
+                              controller: _amountController,
+                              selectedCurrency: state.selectedCurrency,
+                              onCurrencyChange: (value) => cubit
+                                  .onCurrencyChange(value, _amountController),
+                            ),
+                          ],
+                        ),
 
-                      const SizedBox(height: 16),
+                        const SizedBox(height: 16),
 
-                      PaidByHeading(
-                        currUser: widget.currUser,
-                        users: widget.trip.users,
-                      ),
-                      FriendsShares(
-                        amountController: _amountController,
-                        currUser: widget.currUser,
-                      ),
-                    ],
+                        PaidByHeading(
+                          currUser: widget.currUser,
+                          users: widget.trip.users,
+                        ),
+                        FriendsShares(
+                          amountController: _amountController,
+                          currUser: widget.currUser,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
