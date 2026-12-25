@@ -1,5 +1,5 @@
 import 'package:bettersplitapp/core/utils/constants/theme.dart';
-import 'package:bettersplitapp/features/account/presentation/blocs/cubits/cubit/about_the_app_cubit.dart';
+import 'package:bettersplitapp/features/account/presentation/blocs/cubits/AboutTheAppCubit/about_the_app_cubit.dart';
 import 'package:bettersplitapp/features/top_bar_widget/screens/top_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

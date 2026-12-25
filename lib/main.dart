@@ -1,6 +1,6 @@
-import 'package:bettersplitapp/features/account/presentation/blocs/cubits/cubit/about_the_app_cubit.dart';
+import 'package:bettersplitapp/features/account/presentation/blocs/cubits/AboutTheAppCubit/about_the_app_cubit.dart';
 import 'package:bettersplitapp/features/home/domain/models/local/user_model_local.dart';
-import 'package:bettersplitapp/features/login/presentation/blocs/cubits/cubit/login_cubit.dart';
+import 'package:bettersplitapp/features/login/presentation/blocs/cubits/LoginCubit/login_cubit.dart';
 import 'package:bettersplitapp/features/main_app/presentation/blocs/cubits/MainAppCubit/main_app_cubit.dart';
 import 'package:bettersplitapp/features/payment_screen/domain/models/local/payment_model_local.dart';
 import 'package:bettersplitapp/features/payment_screen/domain/models/local/user_share_model_local.dart';

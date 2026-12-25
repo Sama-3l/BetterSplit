@@ -33,7 +33,7 @@ import 'package:bettersplitapp/features/home/data/repo/user_repo_impl.dart';
 import 'package:bettersplitapp/features/home/domain/repo/user_repo.dart';
 
 // Presentation layer
-import 'package:bettersplitapp/features/login/presentation/blocs/cubits/cubit/login_cubit.dart';
+import 'package:bettersplitapp/features/login/presentation/blocs/cubits/LoginCubit/login_cubit.dart';
 
 final sl = GetIt.instance;
 
@@ -73,6 +73,7 @@ Future<void> userDependencies() async {
       sl<SaveUserUseCase>(),
       sl<GetAllUsersUsecase>(),
       sl<DeleteAllUsersUsecase>(),
+      sl<GetUserByNumberUsecase>(),
     ),
   );
   sl.registerFactory<MainAppCubit>(() => MainAppCubit(userRepository: sl()));

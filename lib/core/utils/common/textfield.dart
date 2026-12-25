@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 
 class InputField extends StatefulWidget {
   final String? title;
+  final String? subtitle;
   final String hintText;
   final FocusNode? focusNode;
   final Function(String currency)? onCurrencyChange;
@@ -24,6 +25,7 @@ class InputField extends StatefulWidget {
     super.key,
     this.onChanged,
     this.title,
+    this.subtitle,
     this.hintText = "Samael",
     this.focusNode,
     this.suffixIcon,
@@ -87,13 +89,29 @@ class _InputFieldState extends State<InputField> with TickerProviderStateMixin {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (widget.title != null) ...[
-            Text(
-              widget.title!,
-              style: TextStyles.fustatExtraBold.copyWith(
-                fontSize: 12,
-                letterSpacing: -0.5,
-                color: defaultWhite,
-              ),
+            Row(
+              children: [
+                Text(
+                  widget.title!,
+                  style: TextStyles.fustatExtraBold.copyWith(
+                    fontSize: 12,
+                    letterSpacing: -0.5,
+                    color: defaultWhite,
+                  ),
+                ),
+                const Spacer(),
+                if (widget.subtitle != null)
+                  Text(
+                    widget.subtitle!,
+                    style: TextStyles.fustatBold.copyWith(
+                      fontSize: 10,
+                      color: ColorsConstants.defaultWhite.withValues(
+                        alpha: 0.5,
+                      ),
+                      letterSpacing: -0.4,
+                    ),
+                  ),
+              ],
             ),
             const SizedBox(height: 8),
           ],

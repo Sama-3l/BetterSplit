@@ -1,5 +1,7 @@
 import 'package:bettersplitapp/features/account/presentation/screens/about_the_app.dart';
+import 'package:bettersplitapp/features/account/presentation/screens/edit_profile.dart';
 import 'package:bettersplitapp/features/home/domain/entities/user.dart';
+import 'package:bettersplitapp/features/login/presentation/screens/login_onboarding_page.dart';
 import 'package:bettersplitapp/features/main_app/presentation/screens/main_app.dart';
 import 'package:bettersplitapp/features/trip_screen/domain/entities/trip.dart';
 import 'package:bettersplitapp/features/trip_screen/presentation/screens/trip_screen.dart';
@@ -20,6 +22,15 @@ class AppRouter {
         );
       }),
       _route(Routes.aboutTheApp, (state) => AboutTheApp()),
+
+      _route(Routes.editProfile, (state) {
+        final extra = state.extra as UserEntity;
+        return EditProfile(currUser: extra);
+      }),
+      _route(Routes.loginOnboardingPage, (state) {
+        final extra = state.extra as String;
+        return LoginOnboardingPage(phoneNumber: extra);
+      }),
     ],
   );
 

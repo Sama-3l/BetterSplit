@@ -11,7 +11,7 @@ class MainAppCubit extends Cubit<MainAppState> {
   final int currentIndex;
 
   MainAppCubit({this.currentIndex = 0, required this.userRepository})
-    : super(MainAppLoading(user: null, trips: []));
+    : super(MainAppLoading(user: null, trips: [], onboaring: false));
 
   Future<void> loadCurrentUser() async {
     final user = await userRepository.getCurrentUser();
@@ -20,16 +20,20 @@ class MainAppCubit extends Cubit<MainAppState> {
         // handle failure (maybe emit error state)
       },
       (user) {
-        emit(MainAppUpdate(user: user, trips: []));
+        emit(MainAppUpdate(user: user, trips: [], onboaring: false));
       },
     );
   }
 
-  void changeTab(tabIndex) =>
-      emit(ChangeTabState(user: state.user, trips: state.trips, tab: tabIndex));
+  void changeTab(tabIndex) => emit(state.copyWith(tab: tabIndex));
 
   void logout() async {
     await userRepository.updateUser(state.user!.copyWith(currentUser: false));
-    emit(MainAppUpdate(trips: [], user: null));
+    emit(MainAppUpdate(trips: [], user: null, onboaring: false));
   }
+
+  void updateUser(UserEntity user) => emit(state.copyWith(user: user));
+
+  void onboardingToggle(bool onboarding, String phoneNumber) =>
+      emit(state.copyWith(phoneNumber: phoneNumber, onboaring: onboarding));
 }

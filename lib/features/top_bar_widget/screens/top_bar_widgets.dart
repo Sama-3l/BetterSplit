@@ -1,8 +1,13 @@
 import 'package:bettersplitapp/core/utils/constants/theme.dart';
 import 'package:bettersplitapp/features/home/domain/entities/user.dart';
+import 'package:bettersplitapp/features/main_app/presentation/blocs/cubits/MainAppCubit/main_app_cubit.dart';
 import 'package:bettersplitapp/features/trip_screen/domain/entities/ledger.dart';
 import 'package:bettersplitapp/features/trip_screen/domain/entities/trip.dart';
+import 'package:bettersplitapp/routes/app_route_constants.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 /// The TopBarWidgets in Flutter
 class TopBarWidgets extends StatefulWidget {
@@ -153,52 +158,68 @@ class _TopBarWidgetsState extends State<TopBarWidgets> {
           child: Column(
             children: [
               GestureDetector(
-                child: Stack(
-                  clipBehavior:
-                      Clip.none, // allows the icon to overflow if needed
-                  children: [
-                    Text(
-                      widget.user.userName,
-                      style: TextStyles.fustatBold.copyWith(
-                        fontSize: 32,
-                        color: ColorsConstants.surfaceBlack,
-                        letterSpacing: -1.6,
-                        // height: 1,
-                        // decoration: TextDecoration.underline,
-                      ),
-                    ),
-                    Positioned(
-                      bottom: 8, // exactly where you want
-                      left: 0,
-                      right: 0,
-                      child: Container(
-                        height: 2,
-                        color: ColorsConstants.surfaceBlack,
-                      ),
-                    ),
-                    Positioned(
-                      bottom: -2, // adjust to taste
-                      right: -12, // adjust to taste
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: ColorsConstants.onSurfaceBlack,
-                          borderRadius: BorderRadius.circular(24),
+                onTap: () {
+                  print("hello");
+                  GoRouter.of(context).push(
+                    Routes.editProfile,
+                    extra: context.read<MainAppCubit>().state.user!,
+                  );
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16.0,
+                    vertical: 2,
+                  ),
+                  child: Stack(
+                    clipBehavior:
+                        Clip.none, // allows the icon to overflow if needed
+                    children: [
+                      Text(
+                        widget.user.userName,
+                        style: TextStyles.fustatBold.copyWith(
+                          fontSize: 32,
+                          color: ColorsConstants.surfaceBlack,
+                          letterSpacing: -1.6,
+                          // height: 1,
+                          // decoration: TextDecoration.underline,
                         ),
+                      ),
+                      Positioned(
+                        bottom: 8, // exactly where you want
+                        left: 0,
+                        right: 0,
+                        child: Container(
+                          height: 2,
+                          color: ColorsConstants.surfaceBlack,
+                        ),
+                      ),
+                      Positioned(
+                        bottom: -14, // adjust to taste
+                        right: -24, // adjust to taste
                         child: Padding(
-                          padding: const EdgeInsets.all(4.0),
-                          child: Icon(
-                            CupertinoIcons.pencil,
-                            color: ColorsConstants.defaultWhite,
-                            size: 16,
+                          padding: const EdgeInsets.all(12),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: ColorsConstants.onSurfaceBlack,
+                              borderRadius: BorderRadius.circular(24),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.all(4.0),
+                              child: Icon(
+                                CupertinoIcons.pencil,
+                                color: ColorsConstants.defaultWhite,
+                                size: 16,
+                              ),
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
 
-              const SizedBox(height: 16),
+              const SizedBox(height: 14),
               Container(
                 margin: const EdgeInsets.only(bottom: 8),
                 padding: const EdgeInsets.all(12),

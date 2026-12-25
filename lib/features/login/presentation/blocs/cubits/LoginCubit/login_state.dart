@@ -6,7 +6,7 @@ part of 'login_cubit.dart';
 sealed class LoginState {
   final TextEditingController usernameController = TextEditingController();
   final TextEditingController nameController = TextEditingController();
-  final TextEditingController phoneNumberController = TextEditingController();
+  // final TextEditingController phoneNumberController = TextEditingController();
   final TextEditingController upiIDController = TextEditingController();
 }
 

@@ -3,7 +3,8 @@ import 'package:bettersplitapp/core/utils/constants/theme.dart';
 import 'package:bettersplitapp/features/account/presentation/screens/account.dart';
 import 'package:bettersplitapp/features/friends/presentation/screens/friends.dart';
 import 'package:bettersplitapp/features/home/presentation/screens/home_page.dart';
-import 'package:bettersplitapp/features/login/presentation/screens/login_page.dart';
+import 'package:bettersplitapp/features/login/presentation/screens/login_onboarding_page.dart';
+import 'package:bettersplitapp/features/login/presentation/screens/login_screen.dart';
 import 'package:bettersplitapp/features/main_app/presentation/blocs/cubits/MainAppCubit/main_app_cubit.dart';
 import 'package:bettersplitapp/features/qr/presentation/screens/qr.dart';
 import 'package:flutter/material.dart';
@@ -24,7 +25,11 @@ class ContentView extends StatelessWidget {
           );
         }
         if (state.user == null) {
-          return LoginPage();
+          if (!state.onboaring) {
+            return LoginScreen();
+          } else {
+            return LoginOnboardingPage(phoneNumber: state.phoneNumber!);
+          }
         }
 
         final mainAppCubit = context.read<MainAppCubit>();
